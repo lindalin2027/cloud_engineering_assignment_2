@@ -1,0 +1,67 @@
+2026-06-16 22:10:28 [INFO] __main__: Pipeline started
+2026-06-16 22:10:28 [INFO] src.ingest: Loading data from data/Telco_customer_churn.xlsx
+2026-06-16 22:10:28 [INFO] src.ingest: Loaded dataset with shape (7043, 33)
+2026-06-16 22:10:28 [INFO] src.preprocess: Starting preprocessing pipeline
+2026-06-16 22:10:28 [INFO] src.preprocess: Dropped 11 rows with missing values
+2026-06-16 22:10:28 [INFO] src.preprocess: Preprocessing complete; output shape: (7032, 20)
+2026-06-16 22:10:28 [INFO] src.features: Building features
+2026-06-16 22:10:28 [INFO] src.features: Feature matrix shape: (7032, 22), target shape: (7032,)
+2026-06-16 22:10:28 [INFO] src.artifacts: Saved dataframe (7032 rows) to artifacts/data/processed.csv
+2026-06-16 22:10:28 [INFO] src.train: Train/test split: 5625 train, 1407 test samples
+2026-06-16 22:10:28 [INFO] src.train: Training RandomForestClassifier with params: {'n_estimators': 100, 'max_depth': 10, 'random_state': 42}
+2026-06-16 22:10:28 [ERROR] __main__: Pipeline failed: could not convert string to float: 'No phone service'
+Traceback (most recent call last):
+  File "/Users/lindalin/Desktop/cloud_engineering_assignment_2/pipeline.py", line 124, in <module>
+    run_pipeline(cfg)
+    ~~~~~~~~~~~~^^^^^
+  File "/Users/lindalin/Desktop/cloud_engineering_assignment_2/pipeline.py", line 90, in run_pipeline
+    model = train_model(X_train, y_train, params=model_cfg)
+  File "/Users/lindalin/Desktop/cloud_engineering_assignment_2/src/train.py", line 75, in train_model
+    clf.fit(X_train, y_train)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/sklearn/base.py", line 1336, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/sklearn/ensemble/_forest.py", line 359, in fit
+    X, y = validate_data(
+           ~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<5 lines>...
+        ensure_all_finite=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/sklearn/utils/validation.py", line 2919, in validate_data
+    X, y = check_X_y(X, y, **check_params)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/sklearn/utils/validation.py", line 1314, in check_X_y
+    X = check_array(
+        X,
+    ...<12 lines>...
+        input_name="X",
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/sklearn/utils/validation.py", line 1022, in check_array
+    array = _asarray_with_order(array, order=order, dtype=dtype, xp=xp)
+  File "/opt/anaconda3/lib/python3.13/site-packages/sklearn/utils/_array_api.py", line 878, in _asarray_with_order
+    array = numpy.asarray(array, order=order, dtype=dtype)
+  File "/opt/anaconda3/lib/python3.13/site-packages/pandas/core/generic.py", line 2153, in __array__
+    arr = np.asarray(values, dtype=dtype)
+ValueError: could not convert string to float: 'No phone service'
+2026-06-16 22:10:41 [INFO] __main__: Pipeline started
+2026-06-16 22:10:41 [INFO] src.ingest: Loading data from data/Telco_customer_churn.xlsx
+2026-06-16 22:10:42 [INFO] src.ingest: Loaded dataset with shape (7043, 33)
+2026-06-16 22:10:42 [INFO] src.preprocess: Starting preprocessing pipeline
+2026-06-16 22:10:42 [INFO] src.preprocess: Dropped 11 rows with missing values
+2026-06-16 22:10:42 [INFO] src.preprocess: Preprocessing complete; output shape: (7032, 20)
+2026-06-16 22:10:42 [INFO] src.features: Building features
+2026-06-16 22:10:42 [INFO] src.features: Feature matrix shape: (7032, 22), target shape: (7032,)
+2026-06-16 22:10:42 [INFO] src.artifacts: Saved dataframe (7032 rows) to artifacts/data/processed.csv
+2026-06-16 22:10:42 [INFO] src.train: Train/test split: 5625 train, 1407 test samples
+2026-06-16 22:10:42 [INFO] src.train: Training RandomForestClassifier with params: {'n_estimators': 100, 'max_depth': 10, 'random_state': 42}
+2026-06-16 22:10:42 [INFO] src.train: Training complete
+2026-06-16 22:10:42 [INFO] src.evaluate: Evaluation metrics: {'accuracy': 0.796, 'precision': 0.6465, 'recall': 0.5134, 'roc_auc': 0.8423}
+2026-06-16 22:10:42 [INFO] src.train: Model saved to artifacts/models/model.joblib
+2026-06-16 22:10:42 [INFO] src.evaluate: Metrics saved to artifacts/metrics/metrics.json
+2026-06-16 22:10:42 [INFO] __main__: Pipeline finished. Accuracy: 0.7960 | ROC-AUC: 0.8423
+2026-06-16 22:10:42 [INFO] botocore.credentials: Found credentials in shared credentials file: ~/.aws/credentials
+2026-06-16 22:10:46 [WARNING] __main__: S3 upload skipped: Failed to upload artifacts/data/processed.csv to my-churn-pipeline-bucket/telco-churn/data/processed.csv: An error occurred (InvalidAccessKeyId) when calling the PutObject operation: The AWS Access Key Id you provided does not exist in our records.
