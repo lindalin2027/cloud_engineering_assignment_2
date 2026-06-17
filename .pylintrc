@@ -1,0 +1,27 @@
+[MASTER]
+jobs=1
+
+[MESSAGES CONTROL]
+disable=
+    C0114,
+    C0115,
+    C0116,
+    R0903,
+    W0511
+
+[FORMAT]
+max-line-length=100
+indent-string='    '
+
+[BASIC]
+good-names=X,y,df,fh,k,v
+
+[DESIGN]
+max-args=8
+max-attributes=10
+max-bool-expr=5
+max-branches=12
+max-locals=20
+max-returns=6
+max-statements=50
+min-public-methods=1
